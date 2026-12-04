@@ -6,7 +6,7 @@ Zenkai is a team builder for Dragon Ball Legends: players build a 6-unit team an
 
 ## Stack (as installed)
 
-- Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Prettier (+ tailwind plugin)
+- Next.js 16.5 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Prettier (+ tailwind plugin)
 - Drizzle ORM 1.0 (rc) + drizzle-kit · `pg` (node-postgres)
 - PostgreSQL 15+: local Docker on port 5433 in development, Neon in production
 - Better Auth (email + password, Drizzle adapter) · Zod 4 · tsx for scripts

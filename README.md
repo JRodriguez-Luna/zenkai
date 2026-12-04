@@ -12,7 +12,7 @@ In development. Plan and design: [`docs/SPEC.md`](docs/SPEC.md) and `docs/Zenkai
 
 ## Stack
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Drizzle ORM · PostgreSQL (Neon) · Better Auth · Zod · Vercel
+Next.js 16.5 (App Router) · TypeScript · Tailwind CSS v4 · Drizzle ORM · PostgreSQL (Neon) · Better Auth · Zod · Vercel
 
 ## Run locally
 
