@@ -154,7 +154,7 @@ Better Auth owns `user`, `session`, `account`, `verification` (add `role: player
 - Missing required fields (name, element, Z-Ability) → skip and log; never overwrite good data with empty.
 - Every run writes a `scrape_run`; more than 5% skipped = failed.
 - 5 saved character pages in the repo as test fixtures.
-- **Source check**: the stub in `scripts/scrape-characters.ts` mentions dblegends.net, but the plan and permission are for legends.dbz.space. Confirm the source before writing the scraper, and look at a real character page to confirm the fields.
+- **Source**: legends.dbz.space (decided Dec 4 2026, not dblegends.net). Before writing the scraper, check its robots.txt and confirm the fields against a saved character page in `tests/fixtures/`.
 
 ## 10. Screens and routes
 
@@ -193,7 +193,7 @@ Mobile: results open as a sheet over the builder. Web (≥ 1024 px): characters,
 
 ## 13. Open items
 
-- Confirm the scraper source (legends.dbz.space vs dblegends.net) and save proof of permission in the repo.
+- Save proof of permission from legends.dbz.space in the repo.
 - Confirm in game whether battle order beyond slot 1 changes buffs.
 - Pick 10 testers (Reddit / Discord).
 

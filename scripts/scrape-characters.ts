@@ -1,1 +1,1 @@
-// Scrape characters from https://dblegends.net/
+// Scrape characters from https://legends.dbz.space/ (rules: docs/SPEC.md section 9).
