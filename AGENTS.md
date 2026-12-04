@@ -76,7 +76,7 @@ docs/               SPEC.md and the design doc
 **UI**
 
 - Mobile first; the web layouts are in the design doc (section 9.1).
-- Follow the design tokens in SPEC.md. Real `<button>`/`<a>`/`<label>`, 44px touch targets, 4.5:1 text contrast.
+- Use the design tokens in `src/app/globals.css` (SPEC.md section 11) through their Tailwind classes, such as `bg-panel` and `text-fg-muted`, not raw hex values. Real `<button>`/`<a>`/`<label>`, 44px touch targets, 4.5:1 text contrast.
 - No character art images until the image question in SPEC.md is settled: use the colored initials tile.
 
 **Working style**

@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens from docs/SPEC.md section 11. */
+@theme {
+  --color-bg: #0b0e14;
+  --color-panel: #11161f;
+  --color-panel-raised: #141922;
+  --color-line: #1e2430;
+  --color-line-strong: #262e3c;
+
+  --color-fg: #e9edf3;
+  --color-fg-secondary: #c9d1dc;
+  --color-fg-muted: #9aa4b2;
+
+  /* Primary actions and the leader. */
+  --color-accent: #ff8a1f;
+  --color-accent-fg: #1a0e00;
+  --color-accent-soft: #2a1a0a;
+  --color-accent-soft-fg: #ffb066;
+
+  /* Analyze results: a buff that applies, and one that doesn't reach or is low confidence. */
+  --color-applies: #4ea8ff;
+  --color-applies-bg: #0a1c30;
+  --color-warn: #ffb066;
+  --color-warn-bg: #2a1a0a;
+
+  /* Elements, keyed by the game's codes. Always show the label next to the color. */
+  --color-element-red: #ff5a5a;
+  --color-element-yel: #f5c542;
+  --color-element-pur: #b07cff;
+  --color-element-grn: #4ade80;
+  --color-element-blu: #4ea8ff;
+  --color-element-lgt: #f2f2f2;
+  --color-element-drk: #7a5cc8;
+
+  --radius-card: 1rem;
+  --radius-button: 0.75rem;
+
+  /* Minimum touch target. */
+  --spacing-touch: 2.75rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
 }
