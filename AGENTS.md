@@ -21,6 +21,7 @@ npm run dev            # dev server
 npm run build          # production build
 npm run lint           # eslint
 npm run typecheck      # tsc --noEmit
+npm test               # vitest run
 npm run format         # prettier --write .
 npm run format:check
 npm run db:up          # start local Postgres (Docker, port 5433)
@@ -31,7 +32,7 @@ npm run db:studio      # browse the database
 npx tsx scripts/<file>.ts   # run a script
 ```
 
-Tests: Vitest is planned but not installed yet. When the first test is added, add `"test": "vitest run"`.
+Tests are Vitest. Put a test next to the code it covers as `*.test.ts`.
 
 ## Layout
 
@@ -81,5 +82,5 @@ docs/               SPEC.md and the design doc
 **Working style**
 
 - One feature or issue per branch. Small, focused commits ([Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
-- Before calling work done, run `npm run lint`, `npm run typecheck` (and tests once they exist) and fix what fails.
+- Before calling work done, run `npm run lint`, `npm run typecheck` and `npm test`, and fix what fails.
 - Ask before adding a dependency. No unrelated refactors.
