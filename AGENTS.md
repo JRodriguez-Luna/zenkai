@@ -23,6 +23,8 @@ npm run lint           # eslint
 npm run typecheck      # tsc --noEmit
 npm run format         # prettier --write .
 npm run format:check
+npm run db:up          # start local Postgres (Docker, port 5433)
+npm run db:down        # stop it (data is kept in a volume)
 npm run db:generate    # SQL migration from src/db/schema.ts
 npm run db:migrate     # apply migrations
 npm run db:studio      # browse the database

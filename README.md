@@ -19,6 +19,7 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Drizzle ORM · Postg
 ```bash
 npm install
 cp .env.example .env.local   # then set DATABASE_URL
+npm run db:up                # Postgres 16 in Docker on port 5433
 npm run db:migrate
 npm run dev
 ```

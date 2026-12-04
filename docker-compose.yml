@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: zenkai
+    ports:
+      - "5433:5432"
+    volumes:
+      - zenkai-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d zenkai"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  zenkai-db:
