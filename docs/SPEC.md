@@ -7,6 +7,7 @@ Condensed from `docs/Zenkai-Requirements-Design.docx` (v0.1, Dec 4 2026). Update
 Dragon Ball Legends players build 6-unit teams (3 battle, 3 support) with a leader, but it's hard to tell which Z-Ability, Leader Bonus and ability buffs actually reach which units. Zenkai lets a player build a team, press **Analyze**, and see the buffs each unit gets, and which ones don't reach it and why. It is also Jesus's portfolio project, so it needs real users.
 
 **Goals**
+
 - 8 of 10 tester teams get an analysis the tester confirms matches the game.
 - 25 registered users who each saved at least 1 team, within 1 month of launch.
 - New characters appear within 7 days of release.
@@ -14,15 +15,16 @@ Dragon Ball Legends players build 6-unit teams (3 battle, 3 support) with a lead
 
 ## 2. Roles
 
-| Role | Who | Main needs |
-|---|---|---|
-| Admin | Jesus | Run the scraper, fix character data, watch AI usage |
+| Role   | Who            | Main needs                                                |
+| ------ | -------------- | --------------------------------------------------------- |
+| Admin  | Jesus          | Run the scraper, fix character data, watch AI usage       |
 | Player | Signed-in user | Build and analyze teams, save builds, enemy team, profile |
-| Guest | No account | Browse characters, try the builder, 1 free Analyze |
+| Guest  | No account     | Browse characters, try the builder, 1 free Analyze        |
 
 ## 3. Scope
 
 **v1**
+
 - Character database scraped from legends.dbz.space into our own Postgres
 - Browse/search/filter characters (name, tag, element, rarity, episode)
 - Team builder: 3 battle (ordered) + 3 support slots, a leader, a Z-Ability level (I–IV) per unit
@@ -37,67 +39,68 @@ Dragon Ball Legends players build 6-unit teams (3 battle, 3 support) with a lead
 
 ## 4. Functional requirements
 
-| ID | Story | Done when | Priority |
-|---|---|---|---|
-| FR-1 | Guest browses and searches characters | Search by name as you type; tag/element/rarity filters combine; detail page with Z-Ability, abilities, tags | Must |
-| FR-2 | Guest signs up / signs in | Email + password; session survives refresh; clear error on wrong password | Must |
-| FR-3 | Guest or player builds a team of 6 with a leader | 3 battle slots (in order) + 3 support; no duplicates; exactly one leader; Z level per unit, default IV | Must |
-| FR-4 | Guest or player presses Analyze | Runs only on press; guests get 1 free then asked to sign up; each unit lists buffs + source; disclaimer always shown; failure shows an error | Must |
-| FR-5 | Instant answer for a lineup someone already analyzed | Same units, order, Z levels, leader and enemy team returns the saved result in < 1 s and doesn't count toward the limit; re-runs if character data or prompt changed | Must |
-| FR-6 | Player saves, renames, edits, deletes teams | Shows on profile; persists; delete asks to confirm | Must |
-| FR-7 | Player views profile with saved teams | Teams with leader + updated date; click opens builder | Must |
-| FR-8 | Admin runs the scraper (weekly or on demand) | New characters inserted, changed ones updated, no duplicates; each run logged | Must |
-| FR-9 | Player enters an enemy team | Up to 6 enemy units; analysis mentions enemy-related buffs/counters | Should |
-| FR-10 | Player deletes account | Account, sessions, teams, requests deleted; signed out | Should |
-| FR-11 | Player marks owned characters | Owned toggle; builder "owned only" filter | Could |
+| ID    | Story                                                | Done when                                                                                                                                                            | Priority |
+| ----- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| FR-1  | Guest browses and searches characters                | Search by name as you type; tag/element/rarity filters combine; detail page with Z-Ability, abilities, tags                                                          | Must     |
+| FR-2  | Guest signs up / signs in                            | Email + password; session survives refresh; clear error on wrong password                                                                                            | Must     |
+| FR-3  | Guest or player builds a team of 6 with a leader     | 3 battle slots (in order) + 3 support; no duplicates; exactly one leader; Z level per unit, default IV                                                               | Must     |
+| FR-4  | Guest or player presses Analyze                      | Runs only on press; guests get 1 free then asked to sign up; each unit lists buffs + source; disclaimer always shown; failure shows an error                         | Must     |
+| FR-5  | Instant answer for a lineup someone already analyzed | Same units, order, Z levels, leader and enemy team returns the saved result in < 1 s and doesn't count toward the limit; re-runs if character data or prompt changed | Must     |
+| FR-6  | Player saves, renames, edits, deletes teams          | Shows on profile; persists; delete asks to confirm                                                                                                                   | Must     |
+| FR-7  | Player views profile with saved teams                | Teams with leader + updated date; click opens builder                                                                                                                | Must     |
+| FR-8  | Admin runs the scraper (weekly or on demand)         | New characters inserted, changed ones updated, no duplicates; each run logged                                                                                        | Must     |
+| FR-9  | Player enters an enemy team                          | Up to 6 enemy units; analysis mentions enemy-related buffs/counters                                                                                                  | Should   |
+| FR-10 | Player deletes account                               | Account, sessions, teams, requests deleted; signed out                                                                                                               | Should   |
+| FR-11 | Player marks owned characters                        | Owned toggle; builder "owned only" filter                                                                                                                            | Could    |
 
 ## 5. Non-functional requirements
 
-| ID | Requirement | Verify |
-|---|---|---|
+| ID    | Requirement                                                                                              | Verify                                            |
+| ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | NFR-1 | Players only read/change their own teams, requests, profile; every server action checks the session user | Sign in as user B, try to load/edit user A's team |
-| NFR-2 | AI keys server-only; new AI calls limited to 10/day per player, 1 per guest; cache hits free | Search client bundle for the key; hit the limit |
-| NFR-3 | AI gets the stored ability text, never answers from memory; disclaimer on every result | Check prompt logs for 5 analyses |
-| NFR-4 | Search and cached results < 1 s; new Analyze < 15 s with loading state | Phone over 4G |
-| NFR-5 | Works at 375 px wide | Device mode + real phone |
-| NFR-6 | New characters within 7 days | Compare with the source after each banner |
-| NFR-7 | Under $15/month; max 200 new AI calls/day across all users | Monthly bill |
+| NFR-2 | AI keys server-only; new AI calls limited to 10/day per player, 1 per guest; cache hits free             | Search client bundle for the key; hit the limit   |
+| NFR-3 | AI gets the stored ability text, never answers from memory; disclaimer on every result                   | Check prompt logs for 5 analyses                  |
+| NFR-4 | Search and cached results < 1 s; new Analyze < 15 s with loading state                                   | Phone over 4G                                     |
+| NFR-5 | Works at 375 px wide                                                                                     | Device mode + real phone                          |
+| NFR-6 | New characters within 7 days                                                                             | Compare with the source after each banner         |
+| NFR-7 | Under $15/month; max 200 new AI calls/day across all users                                               | Monthly bill                                      |
 
 ## 6. Permissions
 
-| Action | Admin | Player | Guest |
-|---|---|---|---|
-| Browse / search characters | ✓ | ✓ | ✓ |
-| Build a team (unsaved) | ✓ | ✓ | ✓ |
-| Run Analyze | ✓ | 10 new/day, cached free | 1 free |
-| Enter enemy team | ✓ | ✓ | ✗ |
-| Save / edit / delete a team | own | own | ✗ |
-| View saved teams | own | own | ✗ |
-| Mark owned characters | own | own | ✗ |
-| Edit profile / delete account | own | own | ✗ |
-| Run scraper / edit character data | ✓ | ✗ | ✗ |
+| Action                            | Admin | Player                  | Guest  |
+| --------------------------------- | ----- | ----------------------- | ------ |
+| Browse / search characters        | ✓     | ✓                       | ✓      |
+| Build a team (unsaved)            | ✓     | ✓                       | ✓      |
+| Run Analyze                       | ✓     | 10 new/day, cached free | 1 free |
+| Enter enemy team                  | ✓     | ✓                       | ✗      |
+| Save / edit / delete a team       | own   | own                     | ✗      |
+| View saved teams                  | own   | own                     | ✗      |
+| Mark owned characters             | own   | own                     | ✗      |
+| Edit profile / delete account     | own   | own                     | ✗      |
+| Run scraper / edit character data | ✓     | ✗                       | ✗      |
 
 ## 7. Data model
 
 Better Auth owns `user`, `session`, `account`, `verification` (add `role: player | admin` to `user`).
 
-| Table | Key fields | Notes |
-|---|---|---|
-| `character` | id, slug (unique), name, rarity, element, episode, z_ability (jsonb, I–IV), abilities (jsonb), image_url, source_url, content_hash, released_at, updated_at | One DBL unit |
-| `tag` | id, kind (`tag` \| `episode` \| `element`), name | Anything a Z-Ability can target |
-| `character_tag` | character_id, tag_id (PK both) | many-to-many |
-| `team` | id, user_id, name, leader_character_id, notes, created_at, updated_at | A saved build |
-| `team_member` | team_id, side (`ally` \| `enemy`), slot (1–6), position (`battle` \| `support`), character_id, z_ability_level (1–4) | PK (team_id, side, slot) |
-| `analysis` | id, input_hash (unique), model, prompt_version, result (jsonb), hit_count, created_at | Shared cache: one row per unique lineup |
-| `analysis_request` | id, user_id (null for guests), guest_id, analysis_id, cache_hit, created_at | Each Analyze press; drives daily limits |
-| `scrape_run` | id, started_at, finished_at, status, added_count, updated_count, error | Scraper log |
-| `user_character` (Could) | user_id, character_id | Owned characters |
+| Table                    | Key fields                                                                                                                                                  | Notes                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `character`              | id, slug (unique), name, rarity, element, episode, z_ability (jsonb, I–IV), abilities (jsonb), image_url, source_url, content_hash, released_at, updated_at | One DBL unit                            |
+| `tag`                    | id, kind (`tag` \| `episode` \| `element`), name                                                                                                            | Anything a Z-Ability can target         |
+| `character_tag`          | character_id, tag_id (PK both)                                                                                                                              | many-to-many                            |
+| `team`                   | id, user_id, name, leader_character_id, notes, created_at, updated_at                                                                                       | A saved build                           |
+| `team_member`            | team_id, side (`ally` \| `enemy`), slot (1–6), position (`battle` \| `support`), character_id, z_ability_level (1–4)                                        | PK (team_id, side, slot)                |
+| `analysis`               | id, input_hash (unique), model, prompt_version, result (jsonb), hit_count, created_at                                                                       | Shared cache: one row per unique lineup |
+| `analysis_request`       | id, user_id (null for guests), guest_id, analysis_id, cache_hit, created_at                                                                                 | Each Analyze press; drives daily limits |
+| `scrape_run`             | id, started_at, finished_at, status, added_count, updated_count, error                                                                                      | Scraper log                             |
+| `user_character` (Could) | user_id, character_id                                                                                                                                       | Owned characters                        |
 
 ## 8. Analyze
 
 **Flow**: player presses Analyze → (guest who used the free try → ask to sign up) → validate team (6 units, no dupes, leader) → compute `input_hash` → cache hit? return it and log a free request → under the daily limit? (player 10, guest 1, global 200) → load ability text from DB → call the model → validate JSON with Zod (retry once) → save under `input_hash` → show results.
 
 **Cache key (`input_hash`)**: SHA-256 of a JSON string with fixed key order, built from:
+
 - leader id
 - battle units **in slot order** (Starter Abilities trigger for whoever goes first), each with Z level
 - support units **sorted by id**, each with Z level
@@ -155,31 +158,31 @@ Better Auth owns `user`, `session`, `account`, `verification` (add `role: player
 
 ## 10. Screens and routes
 
-| Screen | Route | Who |
-|---|---|---|
-| Home | `/` | Everyone |
-| Characters | `/characters` | Everyone |
-| Character detail | `/characters/[slug]` | Everyone |
+| Screen                 | Route                           | Who                                                        |
+| ---------------------- | ------------------------------- | ---------------------------------------------------------- |
+| Home                   | `/`                             | Everyone                                                   |
+| Characters             | `/characters`                   | Everyone                                                   |
+| Character detail       | `/characters/[slug]`            | Everyone                                                   |
 | Team builder + results | `/builder`, `/builder/[teamId]` | Everyone (Save/Analyze need sign-in or the free guest try) |
-| Sign up / sign in | `/sign-up`, `/sign-in` | Guests |
-| Profile (my teams) | `/profile` | Players |
-| Settings | `/settings` | Players |
-| Admin data | `/admin` | Admin |
+| Sign up / sign in      | `/sign-up`, `/sign-in`          | Guests                                                     |
+| Profile (my teams)     | `/profile`                      | Players                                                    |
+| Settings               | `/settings`                     | Players                                                    |
+| Admin data             | `/admin`                        | Admin                                                      |
 
 Mobile: results open as a sheet over the builder. Web (≥ 1024 px): characters, team and analysis are three panels side by side. Hi-fi mockups: https://claude.ai/artifact/EPCRniEP67F6ad3sficgEB
 
 ## 11. Design tokens
 
-| Token | Value |
-|---|---|
-| Background | `#0B0E14` · panels `#11161F` / `#141922` · borders `#1E2430` / `#262E3C` |
-| Text | `#E9EDF3` · secondary `#C9D1DC` · muted `#9AA4B2` |
-| Accent (primary actions, leader) | `#FF8A1F` (text on it `#1A0E00`) · soft `#2A1A0A` / `#FFB066` |
-| Applies | `#4EA8FF` on `#0A1C30` (check icon) |
-| Doesn't reach / low confidence | `#FFB066` on `#2A1A0A` (X icon) |
-| Elements | RED `#FF5A5A` · YEL `#F5C542` · PUR `#B07CFF` · GRN `#4ADE80` · BLU `#4EA8FF` · LGT `#F2F2F2` · DRK `#7A5CC8` (always with the label) |
-| Type | Space Grotesk (headings, wordmark) · Inter (body) |
-| Radius | 10–16 px cards, 12 px buttons · touch targets ≥ 44 px |
+| Token                            | Value                                                                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Background                       | `#0B0E14` · panels `#11161F` / `#141922` · borders `#1E2430` / `#262E3C`                                                              |
+| Text                             | `#E9EDF3` · secondary `#C9D1DC` · muted `#9AA4B2`                                                                                     |
+| Accent (primary actions, leader) | `#FF8A1F` (text on it `#1A0E00`) · soft `#2A1A0A` / `#FFB066`                                                                         |
+| Applies                          | `#4EA8FF` on `#0A1C30` (check icon)                                                                                                   |
+| Doesn't reach / low confidence   | `#FFB066` on `#2A1A0A` (X icon)                                                                                                       |
+| Elements                         | RED `#FF5A5A` · YEL `#F5C542` · PUR `#B07CFF` · GRN `#4ADE80` · BLU `#4EA8FF` · LGT `#F2F2F2` · DRK `#7A5CC8` (always with the label) |
+| Type                             | Space Grotesk (headings, wordmark) · Inter (body)                                                                                     |
+| Radius                           | 10–16 px cards, 12 px buttons · touch targets ≥ 44 px                                                                                 |
 
 ## 12. Other decisions
 

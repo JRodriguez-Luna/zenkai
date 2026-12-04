@@ -46,32 +46,38 @@ docs/               SPEC.md and the design doc
 ## Rules
 
 **Security and data**
+
 - Database, auth and AI code are server-only (`import "server-only"`). Never call the AI provider from the client.
 - Every server action or route that reads or changes a team, analysis request or profile checks that the session user owns it.
 - Validate all input with Zod at the server boundary.
 - Never read, print or commit `.env.local` or secrets. New env vars go in `.env.example` with a placeholder.
 
 **Database**
+
 - Change `src/db/schema.ts` → `npm run db:generate` → review the SQL → `npm run db:migrate`.
 - Never edit a migration that has been applied. Ask before dropping a table or column.
 - The `users` table in `schema.ts` is a tutorial placeholder: replace it with the Better Auth tables and the tables in SPEC.md.
 
 **AI analysis** (SPEC: "Analyze")
+
 - The model gets only the stored ability text for the team's units and must return the JSON in SPEC.md, validated with Zod. Temperature 0.
 - Results are cached by `input_hash`. Changing the prompt means bumping `PROMPT_VERSION`.
 - Cached results never count toward the daily limit.
 
 **Scraper** (SPEC: "Scraper")
+
 - 1 request per second, identifying User-Agent, stop after 3 errors in a row.
 - Never overwrite good data with empty data; update a row only when its `content_hash` changes.
 - Parsing is tested against saved HTML fixtures, not the live site.
 
 **UI**
+
 - Mobile first; the web layouts are in the design doc (section 9.1).
 - Follow the design tokens in SPEC.md. Real `<button>`/`<a>`/`<label>`, 44px touch targets, 4.5:1 text contrast.
 - No character art images until the image question in SPEC.md is settled: use the colored initials tile.
 
 **Working style**
+
 - One feature or issue per branch. Small, focused commits ([Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
 - Before calling work done, run `npm run lint`, `npm run typecheck` (and tests once they exist) and fix what fails.
 - Ask before adding a dependency. No unrelated refactors.
