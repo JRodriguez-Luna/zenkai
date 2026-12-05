@@ -16,6 +16,9 @@ export type Rarity = (typeof RARITIES)[number];
 
 const text = z.string().trim().min(1);
 
+/** The game's unit code, e.g. "DBL09-01S". URL-safe and dot-free: team URLs join IDs with ".". */
+export const characterIdSchema = z.string().regex(/^[A-Za-z0-9_-]+$/);
+
 const abilitySchema = z.strictObject({ name: text, text });
 
 export const zAbilitySchema = z.strictObject({
@@ -36,7 +39,7 @@ export type Abilities = z.infer<typeof abilitiesSchema>;
 
 /** One character as the scraper produces it and the seed file stores it. */
 export const characterInputSchema = z.strictObject({
-  id: text,
+  id: characterIdSchema,
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   name: text,
   rarity: z.enum(RARITIES),

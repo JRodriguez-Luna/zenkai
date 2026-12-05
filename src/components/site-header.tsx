@@ -10,13 +10,19 @@ export function SiteHeader() {
         >
           ZEN<span className="text-accent">KAI</span>
         </Link>
-        <nav aria-label="Main">
-          <Link
-            href="/characters"
-            className="inline-flex min-h-touch items-center rounded-button px-3 text-fg-secondary hover:text-fg"
-          >
-            Characters
-          </Link>
+        <nav aria-label="Main" className="flex">
+          {[
+            ["/characters", "Characters"],
+            ["/builder", "Team builder"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="inline-flex min-h-touch items-center rounded-button px-3 text-fg-secondary hover:text-fg"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

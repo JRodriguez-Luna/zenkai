@@ -38,7 +38,9 @@ export function CharacterFilters({
     changes: Record<string, string | undefined>,
     alongside?: () => void,
   ) {
-    const params = new URLSearchParams(searchParams);
+    // Read the live URL, not the hook: the team builder rewrites its own
+    // params with history.replaceState, and those must survive.
+    const params = new URLSearchParams(window.location.search);
     for (const [key, value] of Object.entries(changes)) {
       if (value) params.set(key, value);
       else params.delete(key);

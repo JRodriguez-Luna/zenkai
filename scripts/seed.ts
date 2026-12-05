@@ -11,7 +11,8 @@ import { characterInputSchema } from "../src/lib/characters/data";
 
 config({ path: ".env.local" });
 
-const SEED_FILE = "data/seed-characters.json";
+// Optional path argument: npm run db:seed -- path/to/file.json
+const SEED_FILE = process.argv[2] ?? "data/seed-characters.json";
 
 async function main() {
   const url = process.env.DATABASE_URL;
