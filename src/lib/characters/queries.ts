@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { and, asc, eq, exists, ilike, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { character, characterTag, tag } from "@/db/schema";
@@ -68,3 +69,13 @@ export async function listFilterOptions() {
     episodes: episodes.map((e) => e.name),
   };
 }
+
+/** One character with its tags. cache() shares the result between generateMetadata and the page. */
+export const getCharacterBySlug = cache(async (slug: string) =>
+  db.query.character.findFirst({
+    where: { slug },
+    with: {
+      tags: { columns: { kind: true, name: true }, orderBy: { name: "asc" } },
+    },
+  }),
+);
