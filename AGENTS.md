@@ -29,6 +29,7 @@ npm run db:down        # stop it (data is kept in a volume)
 npm run db:generate    # SQL migration from src/db/schema.ts
 npm run db:migrate     # apply migrations
 npm run db:studio      # browse the database
+npm run db:seed        # load data/seed-characters.json (safe to rerun)
 npx tsx scripts/<file>.ts   # run a script
 ```
 
@@ -41,7 +42,8 @@ src/app/            routes (App Router)
 src/db/schema.ts    Drizzle schema (all tables)
 src/db/index.ts     db client (server-only)
 src/lib/            server logic (auth, analysis, hashing)
-scripts/            scraper and one-off scripts
+scripts/            scraper, seed and one-off scripts
+data/               seed-characters.json (same shape the scraper produces)
 drizzle/            generated migrations (do not hand-edit applied ones)
 docs/               SPEC.md and the design doc
 ```

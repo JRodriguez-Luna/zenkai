@@ -1,0 +1,137 @@
+[
+  {
+    "id": "PLACEHOLDER-001",
+    "slug": "super-saiyan-goku",
+    "name": "Super Saiyan Goku",
+    "rarity": "SPARKING",
+    "isLegendsLimited": true,
+    "element": "YEL",
+    "episode": "Frieza Saga",
+    "tags": ["Saiyan", "Son Family", "Super Saiyan"],
+    "zAbility": {
+      "I": "PLACEHOLDER: Z-Ability I text. Replace with the real text.",
+      "II": "PLACEHOLDER: Z-Ability II text. Replace with the real text.",
+      "III": "PLACEHOLDER: Z-Ability III text. Replace with the real text.",
+      "IV": "PLACEHOLDER: Z-Ability IV text. Replace with the real text."
+    },
+    "abilities": {
+      "main": {
+        "name": "PLACEHOLDER Main Ability",
+        "text": "PLACEHOLDER: Main Ability text. Replace with the real ability text."
+      },
+      "unique": [
+        {
+          "name": "PLACEHOLDER Unique Ability 1",
+          "text": "PLACEHOLDER: Unique Ability 1 text. Replace with the real ability text."
+        },
+        {
+          "name": "PLACEHOLDER Unique Ability 2",
+          "text": "PLACEHOLDER: Unique Ability 2 text. Replace with the real ability text."
+        }
+      ],
+      "traits": [
+        {
+          "name": "PLACEHOLDER Trait",
+          "text": "PLACEHOLDER: Trait text. Replace with the real ability text."
+        }
+      ],
+      "specialSkill": {
+        "name": "PLACEHOLDER Special Skill",
+        "text": "PLACEHOLDER: Special Skill text. Replace with the real ability text."
+      }
+    },
+    "imageUrl": null,
+    "sourceUrl": "https://legends.dbz.space/characters/PLACEHOLDER-001",
+    "releasedAt": "2026-03-01"
+  },
+  {
+    "id": "PLACEHOLDER-002",
+    "slug": "vegeta",
+    "name": "Vegeta",
+    "rarity": "SPARKING",
+    "isLegendsLimited": false,
+    "element": "BLU",
+    "episode": "Saiyan Saga",
+    "tags": ["Saiyan", "Vegeta Clan"],
+    "zAbility": {
+      "I": "PLACEHOLDER: Z-Ability I text. Replace with the real text.",
+      "II": "PLACEHOLDER: Z-Ability II text. Replace with the real text.",
+      "III": "PLACEHOLDER: Z-Ability III text. Replace with the real text.",
+      "IV": "PLACEHOLDER: Z-Ability IV text. Replace with the real text."
+    },
+    "abilities": {
+      "main": {
+        "name": "PLACEHOLDER Main Ability",
+        "text": "PLACEHOLDER: Main Ability text. Replace with the real ability text."
+      },
+      "unique": [
+        {
+          "name": "PLACEHOLDER Unique Ability 1",
+          "text": "PLACEHOLDER: Unique Ability 1 text. Replace with the real ability text."
+        },
+        {
+          "name": "PLACEHOLDER Unique Ability 2",
+          "text": "PLACEHOLDER: Unique Ability 2 text. Replace with the real ability text."
+        }
+      ],
+      "traits": [
+        {
+          "name": "PLACEHOLDER Trait",
+          "text": "PLACEHOLDER: Trait text. Replace with the real ability text."
+        }
+      ],
+      "specialSkill": {
+        "name": "PLACEHOLDER Special Skill",
+        "text": "PLACEHOLDER: Special Skill text. Replace with the real ability text."
+      }
+    },
+    "imageUrl": null,
+    "sourceUrl": "https://legends.dbz.space/characters/PLACEHOLDER-002",
+    "releasedAt": "2025-11-15"
+  },
+  {
+    "id": "PLACEHOLDER-003",
+    "slug": "broly",
+    "name": "Broly",
+    "rarity": "ULTRA",
+    "isLegendsLimited": false,
+    "element": "RED",
+    "episode": "Movie",
+    "tags": ["Saiyan", "Movie Characters"],
+    "zAbility": {
+      "I": "PLACEHOLDER: Z-Ability I text. Replace with the real text.",
+      "II": "PLACEHOLDER: Z-Ability II text. Replace with the real text.",
+      "III": "PLACEHOLDER: Z-Ability III text. Replace with the real text.",
+      "IV": "PLACEHOLDER: Z-Ability IV text. Replace with the real text."
+    },
+    "abilities": {
+      "main": {
+        "name": "PLACEHOLDER Main Ability",
+        "text": "PLACEHOLDER: Main Ability text. Replace with the real ability text."
+      },
+      "unique": [
+        {
+          "name": "PLACEHOLDER Unique Ability 1",
+          "text": "PLACEHOLDER: Unique Ability 1 text. Replace with the real ability text."
+        },
+        {
+          "name": "PLACEHOLDER Unique Ability 2",
+          "text": "PLACEHOLDER: Unique Ability 2 text. Replace with the real ability text."
+        }
+      ],
+      "traits": [
+        {
+          "name": "PLACEHOLDER Trait",
+          "text": "PLACEHOLDER: Trait text. Replace with the real ability text."
+        }
+      ],
+      "specialSkill": {
+        "name": "PLACEHOLDER Special Skill",
+        "text": "PLACEHOLDER: Special Skill text. Replace with the real ability text."
+      }
+    },
+    "imageUrl": null,
+    "sourceUrl": "https://legends.dbz.space/characters/PLACEHOLDER-003",
+    "releasedAt": "2025-07-20"
+  }
+]
