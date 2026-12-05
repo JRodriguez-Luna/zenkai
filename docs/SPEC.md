@@ -149,12 +149,12 @@ Better Auth owns `user`, `session`, `account`, `verification` (add `role: player
 
 - GitHub Actions workflow: weekly (Monday) + manual "Run workflow". Not a Vercel function (time limits).
 - Step 1: character list page → every character URL. Step 2: each character → id, name, rarity, element, episode, tags, Z-Ability I–IV text, ability text (main, unique, traits, special skill), image URL, source URL.
-- 1 request/second, User-Agent naming Zenkai with a contact email, stop after 3 errors in a row.
+- 1 request/second, User-Agent `Zenkai/0.1 (+https://github.com/JRodriguez-Luna/zenkai)` (the repo URL is the contact), stop after 3 errors in a row.
 - `content_hash` of the parsed text; update the row (and `updated_at`) only when it changed.
 - Missing required fields (name, element, Z-Ability) → skip and log; never overwrite good data with empty.
 - Every run writes a `scrape_run`; more than 5% skipped = failed.
 - 5 saved character pages in the repo as test fixtures.
-- **Source**: legends.dbz.space (decided Dec 4 2026, not dblegends.net). Before writing the scraper, check its robots.txt and confirm the fields against a saved character page in `tests/fixtures/`.
+- **Source**: legends.dbz.space (decided Dec 4 2026). Never dblegends.net: its terms forbid scraping. Before writing the scraper, check its robots.txt and confirm the fields against a saved character page in `tests/fixtures/`.
 
 ## 10. Screens and routes
 
