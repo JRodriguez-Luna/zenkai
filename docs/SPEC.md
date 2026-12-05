@@ -173,16 +173,16 @@ Mobile: results open as a sheet over the builder. Web (≥ 1024 px): characters,
 
 ## 11. Design tokens
 
-| Token                            | Value                                                                                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Background                       | `#0B0E14` · panels `#11161F` / `#141922` · borders `#1E2430` / `#262E3C`                                                              |
-| Text                             | `#E9EDF3` · secondary `#C9D1DC` · muted `#9AA4B2`                                                                                     |
-| Accent (primary actions, leader) | `#FF8A1F` (text on it `#1A0E00`) · soft `#2A1A0A` / `#FFB066`                                                                         |
-| Applies                          | `#4EA8FF` on `#0A1C30` (check icon)                                                                                                   |
-| Doesn't reach / low confidence   | `#FFB066` on `#2A1A0A` (X icon)                                                                                                       |
-| Elements                         | RED `#FF5A5A` · YEL `#F5C542` · PUR `#B07CFF` · GRN `#4ADE80` · BLU `#4EA8FF` · LGT `#F2F2F2` · DRK `#7A5CC8` (always with the label) |
-| Type                             | Space Grotesk (headings, wordmark) · Inter (body)                                                                                     |
-| Radius                           | 10–16 px cards, 12 px buttons · touch targets ≥ 44 px                                                                                 |
+| Token                            | Value                                                                                                                                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Background                       | `#0B0E14` · panels `#11161F` / `#141922` · borders `#1E2430` / `#262E3C`                                                                                                                         |
+| Text                             | `#E9EDF3` · secondary `#C9D1DC` · muted `#9AA4B2`                                                                                                                                                |
+| Accent (primary actions, leader) | `#FF8A1F` (text on it `#1A0E00`) · soft `#2A1A0A` / `#FFB066`                                                                                                                                    |
+| Applies                          | `#4EA8FF` on `#0A1C30` (check icon)                                                                                                                                                              |
+| Doesn't reach / low confidence   | `#FFB066` on `#2A1A0A` (X icon)                                                                                                                                                                  |
+| Elements                         | RED `#FF5A5A` · YEL `#F5C542` · PUR `#B07CFF` · GRN `#4ADE80` · BLU `#4EA8FF` · LGT `#F2F2F2` · DRK `#7A5CC8` (always with the label; dark text on each, except white on DRK for 4.5:1 contrast) |
+| Type                             | Space Grotesk (headings, wordmark) · Inter (body)                                                                                                                                                |
+| Radius                           | 10–16 px cards, 12 px buttons · touch targets ≥ 44 px                                                                                                                                            |
 
 ## 12. Other decisions
 
