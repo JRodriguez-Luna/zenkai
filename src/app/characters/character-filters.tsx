@@ -26,12 +26,18 @@ export function CharacterFilters({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
-  const [query, setQuery] = useState(filters.q ?? "");
+  // The URL is the source of truth. `draft` only holds text typed since the
+  // last URL update, so Back, Forward and links always show the URL's q.
+  const [draft, setDraft] = useState<string | null>(null);
+  const query = draft ?? searchParams.get("q") ?? "";
   const searchTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(searchTimer.current), []);
 
-  function update(changes: Record<string, string | undefined>) {
+  function update(
+    changes: Record<string, string | undefined>,
+    alongside?: () => void,
+  ) {
     const params = new URLSearchParams(searchParams);
     for (const [key, value] of Object.entries(changes)) {
       if (value) params.set(key, value);
@@ -40,14 +46,18 @@ export function CharacterFilters({
     const qs = params.toString();
     startTransition(() => {
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      alongside?.();
     });
   }
 
   function onSearch(value: string) {
-    setQuery(value);
+    setDraft(value);
     clearTimeout(searchTimer.current);
+    // Keep the raw text in the URL (the server trims it) so a pause after a
+    // space doesn't delete the space. Clearing the draft in the same
+    // transition commits it together with the new URL.
     searchTimer.current = setTimeout(
-      () => update({ q: value.trim() || undefined }),
+      () => update({ q: value || undefined }, () => setDraft(null)),
       SEARCH_DELAY_MS,
     );
   }
