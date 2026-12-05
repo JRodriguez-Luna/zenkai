@@ -20,7 +20,7 @@ Next.js 16 differs from older versions. Before writing Next.js code, check the d
 npm run dev            # dev server
 npm run build          # production build
 npm run lint           # eslint
-npm run typecheck      # tsc --noEmit
+npm run typecheck      # next typegen + tsc --noEmit
 npm test               # vitest run
 npm run format         # prettier --write .
 npm run format:check
