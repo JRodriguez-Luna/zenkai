@@ -1,21 +1,24 @@
 import "server-only";
 import { cache } from "react";
-import { and, asc, eq, exists, ilike, sql } from "drizzle-orm";
+import { and, asc, eq, exists, ilike, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { character, characterTag, tag } from "@/db/schema";
 import type { CharacterFilters } from "./filters";
 
+/** The columns a list or the team builder needs: matches CharacterSummary. */
+const summaryColumns = {
+  id: character.id,
+  slug: character.slug,
+  name: character.name,
+  element: character.element,
+  rarity: character.rarity,
+  isLegendsLimited: character.isLegendsLimited,
+};
+
 export async function listCharacters(filters: CharacterFilters) {
   const { q, tag: tagName, episode, element, rarity, ll } = filters;
   return db
-    .select({
-      id: character.id,
-      slug: character.slug,
-      name: character.name,
-      element: character.element,
-      rarity: character.rarity,
-      isLegendsLimited: character.isLegendsLimited,
-    })
+    .select(summaryColumns)
     .from(character)
     .where(
       and(
@@ -79,3 +82,12 @@ export const getCharacterBySlug = cache(async (slug: string) =>
     },
   }),
 );
+
+/** The characters behind a team URL's unit IDs. Unknown IDs are simply missing. */
+export async function getCharacterSummaries(ids: string[]) {
+  if (ids.length === 0) return [];
+  return db
+    .select(summaryColumns)
+    .from(character)
+    .where(inArray(character.id, ids));
+}

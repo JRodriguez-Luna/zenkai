@@ -186,6 +186,7 @@ Mobile: results open as a sheet over the builder. Web (≥ 1024 px): characters,
 
 ## 12. Other decisions
 
+- Unsaved team: kept in the browser (localStorage) so it follows the player between /characters and /builder. On /builder the URL holds it for sharing and reloads: `?b=<3 unit IDs>&s=<3 unit IDs>&z=<6 digits 1–4>&lead=<slot 1–6>`, IDs joined with `.`, an empty slot is empty. Opening a shared link replaces the unsaved team, with Undo. Any of the 6 slots can be leader.
 - Guest free Analyze tracked with a signed, httpOnly `guest_id` cookie (clearing cookies gets around it; accepted).
 - Footer: "Fan project, not affiliated with Bandai Namco. Character data from legends.dbz.space."
 - Privacy page: what's stored (email, saved teams, Analyze log) and that deleting the account removes it.

@@ -17,11 +17,11 @@ export function TeamBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <ol className="flex gap-1.5" aria-label="Team slots">
+        <ol className="flex gap-1" aria-label="Team slots">
           {team.slots.map((unit, i) => (
             <li
               key={i}
-              className={`size-6 rounded-md ${
+              className={`size-5 rounded-md ${
                 unit
                   ? ELEMENT_CLASSES[unit.element]
                   : "border border-dashed border-line-strong"
@@ -33,7 +33,7 @@ export function TeamBar() {
         </ol>
         <Link
           href={href}
-          className="inline-flex min-h-touch items-center rounded-button bg-accent px-4 font-semibold text-accent-fg hover:brightness-110"
+          className="inline-flex min-h-touch items-center rounded-button bg-accent px-3 text-sm font-semibold whitespace-nowrap text-accent-fg hover:brightness-110"
         >
           Team {unitCount(team)}/{SLOT_COUNT} · Builder →
         </Link>
