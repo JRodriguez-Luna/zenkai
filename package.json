@@ -15,7 +15,8 @@
     "db:studio": "drizzle-kit studio",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
     "better-auth": "^1.7.29",

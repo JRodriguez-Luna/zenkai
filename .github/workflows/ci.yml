@@ -24,3 +24,6 @@ jobs:
       - run: npm test
       - run: npm run format:check
       - run: npm run build
+        env:
+          # next build imports the db module but never connects: every page that queries is dynamic.
+          DATABASE_URL: postgresql://build:build@localhost:1/unused
