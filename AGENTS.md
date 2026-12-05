@@ -20,7 +20,7 @@ Next.js 16 differs from older versions. Before writing Next.js code, check the d
 npm run dev            # dev server
 npm run build          # production build
 npm run lint           # eslint
-npm run typecheck      # tsc --noEmit
+npm run typecheck      # next typegen + tsc --noEmit
 npm test               # vitest run
 npm run format         # prettier --write .
 npm run format:check
@@ -82,5 +82,5 @@ docs/               SPEC.md and the design doc
 **Working style**
 
 - One feature or issue per branch. Small, focused commits ([Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
-- Before calling work done, run `npm run lint`, `npm run typecheck` and `npm test`, and fix what fails.
+- Before calling work done, run `npm run lint`, `npm run typecheck` and `npm test`, and fix what fails. CI (`.github/workflows/ci.yml`) runs these plus `format:check` and `build` on every PR.
 - Ask before adding a dependency. No unrelated refactors.
