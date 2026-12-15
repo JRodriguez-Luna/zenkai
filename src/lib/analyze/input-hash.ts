@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import {
   BATTLE_SLOTS,
   SUPPORT_SLOTS,
+  completeTeamSchema,
   type Team,
   type TeamUnit,
 } from "../team/team";
@@ -12,9 +13,13 @@ import {
  * the cache (FR-5).
  */
 export type AnalyzeInput = {
-  /** Slots 0–2 are battle in order, 3–5 support (see team.ts). */
+  /** Slots 0–2 are battle in order, 3–5 support (see team.ts). Must be complete. */
   team: Team;
-  /** Enemy units in slot order; an empty slot is left out. */
+  /**
+   * Enemy units in slot order, each with its Z level. The list is compact: an
+   * empty slot is left out, so where the gaps are doesn't change the key. Revisit
+   * if battle order beyond slot 1 turns out to matter (SPEC.md section 13).
+   */
   enemy: readonly TeamUnit[];
   /** `content_hash` by character id, for every unit in the team and the enemy lineup. */
   contentHashes: Readonly<Record<string, string>>;
@@ -22,6 +27,10 @@ export type AnalyzeInput = {
 
 export type HashOptions = {
   promptVersion: string;
+  /**
+   * The exact model name of the model that answers, e.g. "gemini-2.5-flash".
+   * Answers from the backup model are not saved to the cache (SPEC.md section 8).
+   */
   model: string;
 };
 
@@ -55,16 +64,19 @@ function unitKey(unit: TeamUnit) {
  * SHA-256 of the Analyze cache key (SPEC.md section 8), as a hex string.
  * Pure: no database, network or AI call. The object literal below fixes the key
  * order; never build this object somewhere else and rely on its key order.
+ * Throws if the team isn't complete (6 different units and a leader), so an
+ * empty battle slot can never make two different lineups share a key.
  */
 export function computeInputHash(
   input: AnalyzeInput,
   { promptVersion, model }: HashOptions,
 ): string {
-  const battle = unitsIn(input.team, BATTLE_SLOTS);
-  const support = supportIn(input.team);
+  const team = completeTeamSchema.parse(input.team);
+  const battle = unitsIn(team, BATTLE_SLOTS);
+  const support = supportIn(team);
 
   const payload = {
-    leaderId: input.team.leaderId,
+    leaderId: team.leaderId,
     battle: battle.map(unitKey),
     support: support.map(unitKey),
     enemy: input.enemy.map(unitKey),

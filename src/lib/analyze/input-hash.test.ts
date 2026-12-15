@@ -100,6 +100,20 @@ describe("computeInputHash", () => {
     expect(hash(base)).toMatch(/^[0-9a-f]{64}$/);
   });
 
+  it("throws on an incomplete team", () => {
+    const team = makeTeam();
+    const withGap: Team = {
+      ...team,
+      slots: [
+        team.slots[0],
+        null,
+        team.slots[2],
+        ...team.slots.slice(3),
+      ] as Team["slots"],
+    };
+    expect(() => hash({ ...base, team: withGap })).toThrow();
+  });
+
   it("throws when a unit has no content_hash", () => {
     const rest = { ...contentHashes };
     delete rest[SUPPORT[0]];

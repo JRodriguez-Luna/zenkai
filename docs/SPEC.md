@@ -104,9 +104,11 @@ Better Auth owns `user`, `session`, `account`, `verification` (add `role: player
 - leader id
 - battle units **in slot order** (Starter Abilities trigger for whoever goes first), each with Z level
 - support units **sorted by id**, each with Z level
-- enemy units in slot order
-- each unit's `content_hash`
-- `PROMPT_VERSION` and model name
+- enemy units in slot order, each with Z level (a compact list: empty enemy slots are left out, so their position doesn't change the key; revisit with the battle-order open item in section 13)
+- each unit's `content_hash`, paired with its id, in the same order as the unit lists above
+- `PROMPT_VERSION` and the exact name of the model that answers
+
+Only complete teams (6 different units and a leader) are hashed; anything else is rejected before hashing. Answers from the backup model are shown but not saved to the cache. Cached results, including ones with an enemy lineup, are shared across players: they're built only from public character data, while a player's saved enemy team (FR-9) stays private.
 
 **Model**: free tier first — Gemini Flash (Google AI Studio), Groq as backup. Server only. Temperature 0, structured JSON output.
 
