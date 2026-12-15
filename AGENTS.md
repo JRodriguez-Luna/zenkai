@@ -86,3 +86,11 @@ docs/               SPEC.md and the design doc
 - One feature or issue per branch. Small, focused commits ([Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
 - Before calling work done, run `npm run lint`, `npm run typecheck` and `npm test`, and fix what fails. CI (`.github/workflows/ci.yml`) runs these plus `format:check` and `build` on every PR.
 - Ask before adding a dependency. No unrelated refactors.
+
+## Project memory
+
+The developer keeps notes on this project outside the repo, in `~/Development/brain/projects/zenkai.md`
+(index: `~/Development/brain/index.md`, shared rules: `~/Development/brain/patterns/conventions.md`).
+Read that note at the start of a task. When a decision, the status, the next step or a gotcha
+changes, update it in place and add 2–4 lines to `~/Development/brain/sessions/YYYY-MM.md`.
+Never write secrets or the developer's real name there. If the path doesn't exist (CI, another machine), skip this.
