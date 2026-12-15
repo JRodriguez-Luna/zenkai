@@ -4,7 +4,7 @@ Condensed from `docs/Zenkai-Requirements-Design.docx` (v0.1, Dec 4 2026). Update
 
 ## 1. Purpose
 
-Dragon Ball Legends players build 6-unit teams (3 battle, 3 support) with a leader, but it's hard to tell which Z-Ability, Leader Bonus and ability buffs actually reach which units. Zenkai lets a player build a team, press **Analyze**, and see the buffs each unit gets, and which ones don't reach it and why. It is also Jesus's portfolio project, so it needs real users.
+Dragon Ball Legends players build 6-unit teams (3 battle, 3 support) with a leader, but it's hard to tell which Z-Ability, Leader Bonus and ability buffs actually reach which units. Zenkai lets a player build a team, press **Analyze**, and see the buffs each unit gets, and which ones don't reach it and why. It is also the developer's portfolio project, so it needs real users.
 
 **Goals**
 
@@ -17,7 +17,7 @@ Dragon Ball Legends players build 6-unit teams (3 battle, 3 support) with a lead
 
 | Role   | Who            | Main needs                                                |
 | ------ | -------------- | --------------------------------------------------------- |
-| Admin  | Jesus          | Run the scraper, fix character data, watch AI usage       |
+| Admin  | the developer  | Run the scraper, fix character data, watch AI usage       |
 | Player | Signed-in user | Build and analyze teams, save builds, enemy team, profile |
 | Guest  | No account     | Browse characters, try the builder, 1 free Analyze        |
 

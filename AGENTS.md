@@ -1,6 +1,6 @@
 # Zenkai — guide for coding agents
 
-Zenkai is a team builder for Dragon Ball Legends: players build a 6-unit team and press **Analyze** to see which buffs actually reach each unit. Personal portfolio project, one developer (Jesus).
+Zenkai is a team builder for Dragon Ball Legends: players build a 6-unit team and press **Analyze** to see which buffs actually reach each unit. Personal portfolio project, one developer.
 
 **Source of truth:** [`docs/SPEC.md`](docs/SPEC.md) (requirements, data model, AI format, decisions). The full design doc with diagrams and mockups is `docs/Zenkai-Requirements-Design.docx`. If code and SPEC disagree, ask; if a decision changes, update SPEC.md in the same change.
 
