@@ -1,6 +1,6 @@
 # Zenkai — guide for coding agents
 
-Zenkai is a team builder for Dragon Ball Legends: players build a 6-unit team and press **Analyze** to see which buffs actually reach each unit. Personal portfolio project, one developer (Jesus).
+Zenkai is a team builder for Dragon Ball Legends: players build a 6-unit team and press **Analyze** to see which buffs actually reach each unit. Personal portfolio project, one developer.
 
 **Source of truth:** [`docs/SPEC.md`](docs/SPEC.md) (requirements, data model, AI format, decisions). The full design doc with diagrams and mockups is `docs/Zenkai-Requirements-Design.docx`. If code and SPEC disagree, ask; if a decision changes, update SPEC.md in the same change.
 
@@ -86,3 +86,18 @@ docs/               SPEC.md and the design doc
 - One feature or issue per branch. Small, focused commits ([Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
 - Before calling work done, run `npm run lint`, `npm run typecheck` and `npm test`, and fix what fails. CI (`.github/workflows/ci.yml`) runs these plus `format:check` and `build` on every PR.
 - Ask before adding a dependency. No unrelated refactors.
+- Commit trailers name the agent that wrote the change. Add only the trailer for the
+  agent that wrote it:
+  - Claude: `Co-authored-by: Claude <noreply@anthropic.com>`
+  - DeepSeek via OpenCode: `Co-authored-by: DeepSeek V4.1 Flash (via OpenCode) <noreply@deepseek.com>`
+  - Any other AI agent: add `Co-authored-by: <model name> (via <tool>) <noreply@...>`
+    using the agent's own model and tool name. Never guess a name you don't know.
+  - Work the developer wrote himself gets no trailer.
+
+## Project memory
+
+The developer keeps notes on this project outside the repo, in `~/Development/brain/projects/zenkai.md`
+(index: `~/Development/brain/index.md`, shared rules: `~/Development/brain/patterns/conventions.md`).
+Read that note at the start of a task. When a decision, the status, the next step or a gotcha
+changes, update it in place and add 2–4 lines to `~/Development/brain/sessions/YYYY-MM.md`.
+Never write secrets or the developer's real name there. If the path doesn't exist (CI, another machine), skip this.
