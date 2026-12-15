@@ -4,6 +4,7 @@ import {
   ELEMENTS,
   RARITIES,
   type Abilities,
+  type Effect,
   type ZAbility,
 } from "../lib/characters/data";
 
@@ -32,6 +33,8 @@ export const character = snakeCase.table("character", {
   episode: p.text().notNull(),
   zAbility: p.jsonb().$type<ZAbility>().notNull(),
   abilities: p.jsonb().$type<Abilities>().notNull(),
+  /** Structured abilities for the rules engine; null means not analyzed yet. */
+  effects: p.jsonb().$type<Effect[]>(),
   imageUrl: p.text(),
   sourceUrl: p.text().notNull(),
   contentHash: p.text().notNull(),

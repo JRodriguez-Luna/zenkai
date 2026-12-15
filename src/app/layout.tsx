@@ -31,8 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         {children}
         <footer className="p-6 text-center text-xs text-fg-muted">
-          Fan project, not affiliated with Bandai Namco. Character data from
-          legends.dbz.space.
+          Fan project, not affiliated with Bandai Namco.
         </footer>
       </body>
     </html>

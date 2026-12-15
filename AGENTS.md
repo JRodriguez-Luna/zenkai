@@ -43,7 +43,7 @@ src/db/schema.ts    Drizzle schema (all tables)
 src/db/index.ts     db client (server-only)
 src/lib/            server logic (auth, analysis, hashing)
 scripts/            scraper, seed and one-off scripts
-data/               seed-characters.json (same shape the scraper produces)
+data/               seed-characters.json and test-characters.json (fictional, for Analyze)
 drizzle/            generated migrations (do not hand-edit applied ones)
 docs/               SPEC.md and the design doc
 ```
@@ -63,14 +63,17 @@ docs/               SPEC.md and the design doc
 - Never edit a migration that has been applied. Ask before dropping a table or column.
 - The `users` table in `schema.ts` is a tutorial placeholder: replace it with the Better Auth tables and the tables in SPEC.md.
 
-**AI analysis** (SPEC: "Analyze")
+**Analyze** (SPEC section 8)
 
-- The model gets only the stored ability text for the team's units and must return the JSON in SPEC.md, validated with Zod. Temperature 0.
-- Results are cached by `input_hash`. Changing the prompt means bumping `PROMPT_VERSION`.
+- The rules engine decides every buff. The AI only explains its results and must return the JSON in SPEC.md, validated with Zod.
+- The rules engine stays pure: no database, network or AI.
+- Explanations are cached by `input_hash`. Changing the rules means bumping `RULES_VERSION`; changing the prompt means bumping `PROMPT_VERSION`.
 - Cached results never count toward the daily limit.
 
-**Scraper** (SPEC: "Scraper")
+**Character data and scraper** (SPEC section 9)
 
+- On hold: don't build or run a scraper until SPEC.md names an approved source. Never use dblegends.net.
+- `data/test-characters.json` is fictional and never goes to production.
 - 1 request per second, identifying User-Agent, stop after 3 errors in a row.
 - Never overwrite good data with empty data; update a row only when its `content_hash` changes.
 - Parsing is tested against saved HTML fixtures, not the live site.

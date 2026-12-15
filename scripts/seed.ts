@@ -56,7 +56,12 @@ async function main() {
         }
 
         const { tags, ...columns } = input;
-        const row = { ...columns, contentHash: hash };
+        const row = {
+          ...columns,
+          // Drizzle skips undefined, which would keep effects the file dropped.
+          effects: columns.effects ?? null,
+          contentHash: hash,
+        };
         if (previous === undefined) {
           await tx.insert(character).values(row);
           counts.added++;
