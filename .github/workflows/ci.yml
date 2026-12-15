@@ -27,3 +27,6 @@ jobs:
         env:
           # next build imports the db module but never connects: every page that queries is dynamic.
           DATABASE_URL: postgresql://build:build@localhost:1/unused
+          # Better Auth validates its config when the auth module is imported.
+          BETTER_AUTH_SECRET: ci-build-only-not-a-real-secret-000000000000
+          BETTER_AUTH_URL: http://localhost:3000
