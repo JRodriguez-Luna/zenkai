@@ -4,7 +4,7 @@ See which buffs actually reach your team.
 
 Build a 6-unit team (3 battle, 3 support, a leader), press **Analyze**, and Zenkai shows which Z-Ability, Leader Bonus and ability buffs apply to each unit, and which ones don't reach it and why.
 
-> Fan project, not affiliated with Bandai Namco. Character data from legends.dbz.space.
+> Fan project, not affiliated with Bandai Namco.
 
 ## Status
 
@@ -21,6 +21,7 @@ npm install
 cp .env.example .env.local   # then fill in the values
 npm run db:up                # Postgres 16 in Docker on port 5433
 npm run db:migrate
+npm run db:seed -- data/test-characters.json   # fictional test characters
 npm run dev
 ```
 

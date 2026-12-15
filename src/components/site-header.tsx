@@ -18,6 +18,7 @@ export async function SiteHeader() {
           {[
             ["/characters", "Characters"],
             ["/builder", "Team builder"],
+            ...(session ? [["/profile", "Profile"]] : []),
           ].map(([href, label]) => (
             <Link
               key={href}

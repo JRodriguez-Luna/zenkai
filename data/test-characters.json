@@ -1,0 +1,550 @@
+[
+  {
+    "id": "TEST-01",
+    "slug": "ignis-rook",
+    "name": "Ignis Rook",
+    "rarity": "SPARKING",
+    "isLegendsLimited": true,
+    "element": "RED",
+    "episode": "Dawn Arc",
+    "tags": ["Ember", "Vanguard"],
+    "zAbility": {
+      "I": "+10% Strike Attack for Tag: Ember.",
+      "II": "+15% Strike Attack for Tag: Ember.",
+      "III": "+20% Strike Attack for Tag: Ember.",
+      "IV": "+25% Strike Attack for Tag: Ember."
+    },
+    "abilities": {
+      "main": {
+        "name": "First Spark",
+        "text": "+20% Strike Attack to self when this unit starts the battle."
+      },
+      "unique": [],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Ember"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "strike_attack",
+        "amount": {
+          "I": 10,
+          "II": 15,
+          "III": 20,
+          "IV": 25
+        },
+        "conditions": []
+      },
+      {
+        "id": "main",
+        "source": "main_ability",
+        "recipients": "self",
+        "target": null,
+        "stat": "strike_attack",
+        "amount": 20,
+        "conditions": [
+          {
+            "type": "starter"
+          }
+        ]
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-01",
+    "releasedAt": null
+  },
+  {
+    "id": "TEST-02",
+    "slug": "marla-tide",
+    "name": "Marla Tide",
+    "rarity": "SPARKING",
+    "isLegendsLimited": false,
+    "element": "BLU",
+    "episode": "Dawn Arc",
+    "tags": ["Tidal", "Vanguard"],
+    "zAbility": {
+      "I": "+8% Blast Attack for Element: BLU or Tag: Vanguard.",
+      "II": "+12% Blast Attack for Element: BLU or Tag: Vanguard.",
+      "III": "+16% Blast Attack for Element: BLU or Tag: Vanguard.",
+      "IV": "+20% Blast Attack for Element: BLU or Tag: Vanguard."
+    },
+    "abilities": {
+      "main": {
+        "name": "Plain Main Ability",
+        "text": "Fictional test character: no team effect."
+      },
+      "unique": [],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "element",
+                  "value": "BLU"
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Vanguard"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "blast_attack",
+        "amount": {
+          "I": 8,
+          "II": 12,
+          "III": 16,
+          "IV": 20
+        },
+        "conditions": []
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-02",
+    "releasedAt": null
+  },
+  {
+    "id": "TEST-03",
+    "slug": "sprig",
+    "name": "Sprig",
+    "rarity": "EXTREME",
+    "isLegendsLimited": false,
+    "element": "GRN",
+    "episode": "Harvest Arc",
+    "tags": ["Grove"],
+    "zAbility": {
+      "I": "+10% Strike Defense for Episode: Dawn Arc.",
+      "II": "+14% Strike Defense for Episode: Dawn Arc.",
+      "III": "+18% Strike Defense for Episode: Dawn Arc.",
+      "IV": "+22% Strike Defense for Episode: Dawn Arc."
+    },
+    "abilities": {
+      "main": {
+        "name": "Plain Main Ability",
+        "text": "Fictional test character: no team effect."
+      },
+      "unique": [],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "episode",
+                  "value": "Dawn Arc"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "strike_defense",
+        "amount": {
+          "I": 10,
+          "II": 14,
+          "III": 18,
+          "IV": 22
+        },
+        "conditions": []
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-03",
+    "releasedAt": null
+  },
+  {
+    "id": "TEST-04",
+    "slug": "volt-quill",
+    "name": "Volt Quill",
+    "rarity": "SPARKING",
+    "isLegendsLimited": false,
+    "element": "YEL",
+    "episode": "Storm Arc",
+    "tags": ["Storm", "Vanguard"],
+    "zAbility": {
+      "I": "+12% Blast Attack for Tag: Storm.",
+      "II": "+18% Blast Attack for Tag: Storm.",
+      "III": "+24% Blast Attack for Tag: Storm.",
+      "IV": "+30% Blast Attack for Tag: Storm."
+    },
+    "abilities": {
+      "main": {
+        "name": "Plain Main Ability",
+        "text": "Fictional test character: no team effect."
+      },
+      "unique": [
+        {
+          "name": "Rallying Current",
+          "text": "+30% Blast Attack to self with at least 2 other Tag: Vanguard allies in the party."
+        }
+      ],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Storm"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "blast_attack",
+        "amount": {
+          "I": 12,
+          "II": 18,
+          "III": 24,
+          "IV": 30
+        },
+        "conditions": []
+      },
+      {
+        "id": "unique-1",
+        "source": "unique_ability",
+        "recipients": "self",
+        "target": null,
+        "stat": "blast_attack",
+        "amount": 30,
+        "conditions": [
+          {
+            "type": "ally_count",
+            "match": {
+              "kind": "tag",
+              "value": "Vanguard"
+            },
+            "min": 2
+          }
+        ]
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-04",
+    "releasedAt": null
+  },
+  {
+    "id": "TEST-05",
+    "slug": "umbra-vey",
+    "name": "Umbra Vey",
+    "rarity": "SPARKING",
+    "isLegendsLimited": true,
+    "element": "PUR",
+    "episode": "Harvest Arc",
+    "tags": ["Shade"],
+    "zAbility": {
+      "I": "+12% Strike Attack for Element: PUR.",
+      "II": "+18% Strike Attack for Element: PUR.",
+      "III": "+24% Strike Attack for Element: PUR.",
+      "IV": "+30% Strike Attack for Element: PUR."
+    },
+    "abilities": {
+      "main": {
+        "name": "Plain Main Ability",
+        "text": "Fictional test character: no team effect."
+      },
+      "unique": [],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "element",
+                  "value": "PUR"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "strike_attack",
+        "amount": {
+          "I": 12,
+          "II": 18,
+          "III": 24,
+          "IV": 30
+        },
+        "conditions": []
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-05",
+    "releasedAt": null
+  },
+  {
+    "id": "TEST-06",
+    "slug": "old-bramble",
+    "name": "Old Bramble",
+    "rarity": "HERO",
+    "isLegendsLimited": false,
+    "element": "GRN",
+    "episode": "Harvest Arc",
+    "tags": ["Grove", "Elder"],
+    "zAbility": {
+      "I": "+5% Health for Tag: Grove or Episode: Harvest Arc.",
+      "II": "+10% Health for Tag: Grove or Episode: Harvest Arc.",
+      "III": "+15% Health for Tag: Grove or Episode: Harvest Arc.",
+      "IV": "+20% Health for Tag: Grove or Episode: Harvest Arc."
+    },
+    "abilities": {
+      "main": {
+        "name": "Plain Main Ability",
+        "text": "Fictional test character: no team effect."
+      },
+      "unique": [
+        {
+          "name": "Rooted Watch",
+          "text": "+10% Blast Defense to Tag: Vanguard battle allies while this unit is in a support slot."
+        }
+      ],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Grove"
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "kind": "episode",
+                  "value": "Harvest Arc"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "health",
+        "amount": {
+          "I": 5,
+          "II": 10,
+          "III": 15,
+          "IV": 20
+        },
+        "conditions": []
+      },
+      {
+        "id": "unique-1",
+        "source": "unique_ability",
+        "recipients": "battle_allies",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Vanguard"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "blast_defense",
+        "amount": 10,
+        "conditions": [
+          {
+            "type": "position",
+            "in": "support"
+          }
+        ]
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-06",
+    "releasedAt": null
+  },
+  {
+    "id": "TEST-07",
+    "slug": "lumen",
+    "name": "Lumen",
+    "rarity": "ULTRA",
+    "isLegendsLimited": false,
+    "element": "LGT",
+    "episode": "Dawn Arc",
+    "tags": ["Elder"],
+    "zAbility": {
+      "I": "+9% Blast Defense for Tag: Vanguard and Episode: Dawn Arc.",
+      "II": "+13% Blast Defense for Tag: Vanguard and Episode: Dawn Arc.",
+      "III": "+17% Blast Defense for Tag: Vanguard and Episode: Dawn Arc.",
+      "IV": "+21% Blast Defense for Tag: Vanguard and Episode: Dawn Arc."
+    },
+    "abilities": {
+      "main": {
+        "name": "Plain Main Ability",
+        "text": "Fictional test character: no team effect."
+      },
+      "unique": [],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Vanguard"
+                },
+                {
+                  "kind": "episode",
+                  "value": "Dawn Arc"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "blast_defense",
+        "amount": {
+          "I": 9,
+          "II": 13,
+          "III": 17,
+          "IV": 21
+        },
+        "conditions": []
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-07",
+    "releasedAt": null
+  },
+  {
+    "id": "TEST-08",
+    "slug": "nyx-hollow",
+    "name": "Nyx Hollow",
+    "rarity": "SPARKING",
+    "isLegendsLimited": false,
+    "element": "DRK",
+    "episode": "Storm Arc",
+    "tags": ["Shade", "Ember"],
+    "zAbility": {
+      "I": "+6% Strike Attack for Tag: Ember or Tag: Shade.",
+      "II": "+9% Strike Attack for Tag: Ember or Tag: Shade.",
+      "III": "+12% Strike Attack for Tag: Ember or Tag: Shade.",
+      "IV": "+15% Strike Attack for Tag: Ember or Tag: Shade."
+    },
+    "abilities": {
+      "main": {
+        "name": "Slow Dusk",
+        "text": "+25% Strike Attack to self after 15 timer counts."
+      },
+      "unique": [],
+      "traits": [],
+      "specialSkill": null
+    },
+    "effects": [
+      {
+        "id": "z",
+        "source": "z_ability",
+        "recipients": "party",
+        "target": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Ember"
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "kind": "tag",
+                  "value": "Shade"
+                }
+              ]
+            }
+          ]
+        },
+        "stat": "strike_attack",
+        "amount": {
+          "I": 6,
+          "II": 9,
+          "III": 12,
+          "IV": 15
+        },
+        "conditions": []
+      },
+      {
+        "id": "main",
+        "source": "main_ability",
+        "recipients": "self",
+        "target": null,
+        "stat": "strike_attack",
+        "amount": 25,
+        "conditions": [
+          {
+            "type": "during_battle",
+            "text": "after 15 timer counts"
+          }
+        ]
+      }
+    ],
+    "imageUrl": null,
+    "sourceUrl": "https://example.com/test-characters/TEST-08",
+    "releasedAt": null
+  }
+]

@@ -37,6 +37,17 @@ describe("contentHash", () => {
     expect(contentHash(edited)).not.toBe(contentHash(goku));
   });
 
+  // Existing rows keep their hash, so the new field doesn't rewrite them all.
+  it("keeps the same hash for a character without effects", () => {
+    expect(contentHash({ ...goku, effects: undefined })).toBe(
+      contentHash(goku),
+    );
+  });
+
+  it("changes when effects change", () => {
+    expect(contentHash({ ...goku, effects: [] })).not.toBe(contentHash(goku));
+  });
+
   it("changes when the Legends Limited flag changes", () => {
     expect(contentHash({ ...goku, isLegendsLimited: true })).not.toBe(
       contentHash(goku),
