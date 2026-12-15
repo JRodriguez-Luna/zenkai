@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CharacterTile } from "@/components/character-tile";
+import { TeamBar } from "@/components/team-bar";
 import { parseCharacterFilters } from "@/lib/characters/filters";
 import { listCharacters, listFilterOptions } from "@/lib/characters/queries";
 import { CharacterFilters } from "./character-filters";
@@ -18,7 +19,7 @@ export default async function CharactersPage(props: PageProps<"/characters">) {
     Boolean(filters.element || filters.rarity || filters.ll);
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24">
       <h1 className="text-3xl font-bold">Characters</h1>
       <CharacterFilters
         filters={filters}
@@ -59,6 +60,7 @@ export default async function CharactersPage(props: PageProps<"/characters">) {
           )}
         </div>
       )}
+      <TeamBar />
     </main>
   );
 }

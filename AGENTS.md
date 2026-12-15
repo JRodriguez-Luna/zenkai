@@ -29,7 +29,7 @@ npm run db:down        # stop it (data is kept in a volume)
 npm run db:generate    # SQL migration from src/db/schema.ts
 npm run db:migrate     # apply migrations
 npm run db:studio      # browse the database
-npm run db:seed        # load data/seed-characters.json (safe to rerun)
+npm run db:seed        # load data/seed-characters.json (safe to rerun; or pass -- <file>)
 npx tsx scripts/<file>.ts   # run a script
 ```
 
