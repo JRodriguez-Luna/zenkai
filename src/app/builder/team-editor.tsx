@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useEffect,
   useLayoutEffect,
@@ -10,6 +11,12 @@ import {
 import { ElementBadge } from "@/components/badges";
 import { ELEMENT_CLASSES } from "@/lib/characters/elements";
 import { initials } from "@/lib/characters/initials";
+import {
+  deleteTeam,
+  renameTeam,
+  saveTeam,
+  updateTeam,
+} from "@/lib/team/actions";
 import {
   dismissUndo,
   dispatchTeam,
@@ -38,7 +45,24 @@ function slotLabel(index: number) {
   return index < 3 ? `battle slot ${index + 1}` : `support slot ${index - 2}`;
 }
 
-export function TeamEditor({ urlTeam }: { urlTeam: Team | null }) {
+const inputClass =
+  "min-h-touch w-full rounded-button border border-line-strong bg-panel-raised px-3 text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none";
+
+const secondaryButton =
+  "min-h-touch rounded-button border border-line-strong px-4 text-sm font-semibold disabled:opacity-40";
+
+export function TeamEditor({
+  urlTeam,
+  savedTeam = null,
+  signedIn = false,
+  nextPath = "/builder",
+}: {
+  urlTeam: Team | null;
+  savedTeam?: { id: number; name: string } | null;
+  signedIn?: boolean;
+  nextPath?: string;
+}) {
+  const router = useRouter();
   const stored = useTeam();
   // false while rendering on the server and hydrating, true after.
   const isClient = useSyncExternalStore(
@@ -50,6 +74,14 @@ export function TeamEditor({ urlTeam }: { urlTeam: Team | null }) {
 
   const [selected, setSelected] = useState<number | null>(null);
   const replaced = useReplacedTeam();
+  const [name, setName] = useState(savedTeam?.name ?? "");
+  const [savedName, setSavedName] = useState(savedTeam?.name ?? "");
+  const [pending, setPending] = useState<"save" | "rename" | "delete" | null>(
+    null,
+  );
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   // A team in the URL (a shared link or a reload) becomes the current team.
   // Layout effect: runs before the browser paints, so the old team never flashes.
@@ -60,7 +92,8 @@ export function TeamEditor({ urlTeam }: { urlTeam: Team | null }) {
   // Keep the URL in step with the team, without a server round trip or a
   // history entry per edit. Other params (the character filters) are kept.
   useEffect(() => {
-    if (!isClient) return;
+    // The saved-team route keeps its own URL; only /builder follows the draft.
+    if (!isClient || savedTeam) return;
     const params = new URLSearchParams(window.location.search);
     for (const key of TEAM_PARAM_KEYS) params.delete(key);
     for (const [key, value] of Object.entries(encodeTeam(team))) {
@@ -70,7 +103,78 @@ export function TeamEditor({ urlTeam }: { urlTeam: Team | null }) {
     if (next !== window.location.pathname + window.location.search) {
       window.history.replaceState(null, "", next);
     }
-  }, [team, isClient]);
+  }, [team, isClient, savedTeam]);
+
+  async function onSave() {
+    setMessage(null);
+    setError(null);
+    if (!signedIn) {
+      router.push(`/sign-in?next=${encodeURIComponent(nextPath)}`);
+      return;
+    }
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    setPending("save");
+    try {
+      const result = savedTeam
+        ? await updateTeam({ id: savedTeam.id, team })
+        : await saveTeam({ name, team });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setMessage("Team saved.");
+      if (!savedTeam) router.push(`/builder/${result.teamId}`);
+    } catch (err) {
+      console.error("Saving team failed", err);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setPending(null);
+    }
+  }
+
+  async function onRename() {
+    if (!savedTeam) return;
+    setMessage(null);
+    setError(null);
+    setPending("rename");
+    try {
+      const result = await renameTeam({ id: savedTeam.id, name });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setSavedName(name.trim());
+      setName(name.trim());
+      setMessage("Team renamed.");
+    } catch (err) {
+      console.error("Renaming team failed", err);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setPending(null);
+    }
+  }
+
+  async function onDelete() {
+    if (!savedTeam) return;
+    setError(null);
+    setPending("delete");
+    try {
+      const result = await deleteTeam({ id: savedTeam.id });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      router.push("/profile");
+    } catch (err) {
+      console.error("Deleting team failed", err);
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setPending(null);
+    }
+  }
 
   function onSlot(index: number) {
     if (selected === null) {
@@ -189,18 +293,148 @@ export function TeamEditor({ urlTeam }: { urlTeam: Team | null }) {
           "Tap a unit to swap it, make it leader or remove it."}
       </p>
 
-      <div className="flex flex-col gap-1">
+      {savedTeam ? (
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="team-name" className="text-sm font-medium">
+            Team name
+          </label>
+          <div className="flex gap-2">
+            <input
+              id="team-name"
+              name="team-name"
+              value={name}
+              maxLength={40}
+              onChange={(event) => setName(event.target.value)}
+              className={inputClass}
+            />
+            <button
+              type="button"
+              onClick={onRename}
+              disabled={
+                pending !== null ||
+                name.trim().length === 0 ||
+                name.trim() === savedName
+              }
+              className={`${secondaryButton} shrink-0`}
+            >
+              {pending === "rename" ? "Renaming…" : "Rename"}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="team-name" className="text-sm font-medium">
+            Team name
+          </label>
+          <input
+            id="team-name"
+            name="team-name"
+            value={name}
+            maxLength={40}
+            placeholder="My team"
+            onChange={(event) => setName(event.target.value)}
+            className={inputClass}
+          />
+        </div>
+      )}
+
+      {message && (
+        <p role="status" className="text-sm text-applies">
+          {message}
+        </p>
+      )}
+      {error && savedTeam && !confirmDelete && (
+        <p role="alert" className="text-sm text-warn">
+          {error}
+        </p>
+      )}
+
+      <div className="flex flex-col gap-2">
+        <button
+          type="button"
+          onClick={onSave}
+          disabled={
+            pending !== null ||
+            (signedIn && problem !== null) ||
+            (signedIn && !savedTeam && name.trim().length === 0)
+          }
+          className="min-h-touch rounded-button bg-accent px-4 font-semibold text-accent-fg disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {pending === "save" ? "Saving…" : savedTeam ? "Save changes" : "Save"}
+        </button>
+        {!signedIn && (
+          <p className="text-center text-xs text-fg-muted">
+            Sign in to save this team.
+          </p>
+        )}
         <button
           type="button"
           disabled
-          className="min-h-touch rounded-button bg-accent px-4 font-semibold text-accent-fg disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-touch rounded-button border border-line-strong px-4 font-semibold opacity-50"
         >
           Analyze
         </button>
         <p className="text-center text-xs text-fg-muted">
           Analyze is coming soon.
         </p>
+        {savedTeam && (
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              setConfirmDelete(true);
+            }}
+            className="min-h-touch rounded-button border border-warn px-4 text-sm font-semibold text-warn"
+          >
+            Delete team
+          </button>
+        )}
       </div>
+
+      {savedTeam && confirmDelete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-team-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+        >
+          <div className="w-full max-w-sm rounded-card border border-line-strong bg-panel p-4">
+            <h2 id="delete-team-title" className="text-lg font-bold">
+              Delete this team?
+            </h2>
+            <p className="mt-2 text-sm text-fg-secondary">
+              &ldquo;{savedName}&rdquo; will be removed from your profile. This
+              can&apos;t be undone.
+            </p>
+            {error && (
+              <p role="alert" className="mt-2 text-sm text-warn">
+                {error}
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={onDelete}
+                disabled={pending !== null}
+                className="min-h-touch rounded-button border border-warn bg-warn-bg px-4 font-semibold text-warn disabled:opacity-50"
+              >
+                {pending === "delete" ? "Deleting…" : "Delete team"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmDelete(false);
+                  setError(null);
+                }}
+                disabled={pending !== null}
+                className={secondaryButton}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

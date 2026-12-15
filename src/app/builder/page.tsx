@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CharacterRow } from "@/components/character-row";
+import { getSession } from "@/lib/auth/session";
 import { parseCharacterFilters } from "@/lib/characters/filters";
 import {
   getCharacterSummaries,
@@ -20,10 +21,11 @@ export default async function BuilderPage(props: PageProps<"/builder">) {
   const decoded = decodeTeamParams(params);
   const teamIds = decoded?.ids.filter((id) => id !== null) ?? [];
 
-  const [characters, options, teamCharacters] = await Promise.all([
+  const [characters, options, teamCharacters, session] = await Promise.all([
     listCharacters(filters),
     listFilterOptions(),
     getCharacterSummaries(teamIds),
+    getSession(),
   ]);
   // A team in the URL (a shared link or a reload) wins over the stored one.
   const urlTeam = decoded ? teamFromDecoded(decoded, teamCharacters) : null;
@@ -49,7 +51,11 @@ export default async function BuilderPage(props: PageProps<"/builder">) {
           </ul>
         </aside>
 
-        <TeamEditor urlTeam={urlTeam} />
+        <TeamEditor
+          urlTeam={urlTeam}
+          signedIn={session !== null}
+          nextPath="/builder"
+        />
 
         <section aria-label="Analysis" className={`${panel} hidden lg:block`}>
           <h2 className="text-xl font-bold">Analysis</h2>

@@ -16,6 +16,11 @@ export const scrapeRunStatusEnum = p.pgEnum("scrape_run_status", [
   "failed",
 ]);
 export const userRoleEnum = p.pgEnum("user_role", ["player", "admin"]);
+export const teamSideEnum = p.pgEnum("team_side", ["ally", "enemy"]);
+export const teamPositionEnum = p.pgEnum("team_position", [
+  "battle",
+  "support",
+]);
 
 export const character = snakeCase.table("character", {
   id: p.text().primaryKey(),
@@ -122,6 +127,45 @@ export const verification = snakeCase.table("verification", {
   createdAt: p.timestamp({ withTimezone: true }).notNull().defaultNow(),
   updatedAt: p.timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
+
+export const team = snakeCase.table(
+  "team",
+  {
+    id: p.integer().primaryKey().generatedAlwaysAsIdentity(),
+    userId: p
+      .text()
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    name: p.text().notNull(),
+    leaderCharacterId: p
+      .text()
+      .notNull()
+      .references(() => character.id),
+    notes: p.text(),
+    createdAt: p.timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: p.timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [p.index("team_user_id_idx").on(t.userId)],
+);
+
+export const teamMember = snakeCase.table(
+  "team_member",
+  {
+    teamId: p
+      .integer()
+      .notNull()
+      .references(() => team.id, { onDelete: "cascade" }),
+    side: teamSideEnum().notNull().default("ally"),
+    slot: p.integer().notNull(),
+    position: teamPositionEnum().notNull(),
+    characterId: p
+      .text()
+      .notNull()
+      .references(() => character.id),
+    zAbilityLevel: p.integer().notNull(),
+  },
+  (t) => [p.primaryKey({ columns: [t.teamId, t.side, t.slot] })],
+);
 
 export const scrapeRun = snakeCase.table("scrape_run", {
   id: p.integer().primaryKey().generatedAlwaysAsIdentity(),
