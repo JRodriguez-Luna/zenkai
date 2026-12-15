@@ -78,10 +78,15 @@ describe("createMemoryRateLimitStore", () => {
 });
 
 describe("clientIpFrom", () => {
-  it("uses the first x-forwarded-for entry", () => {
+  it("uses the last x-forwarded-for entry, the one the proxy appends", () => {
     const requestHeaders = new Headers({
-      "x-forwarded-for": "203.0.113.7, 10.0.0.1",
+      "x-forwarded-for": "1.2.3.4, 5.6.7.8",
     });
+    expect(clientIpFrom(requestHeaders)).toBe("5.6.7.8");
+  });
+
+  it("returns the only entry when the header has a single value", () => {
+    const requestHeaders = new Headers({ "x-forwarded-for": "203.0.113.7" });
     expect(clientIpFrom(requestHeaders)).toBe("203.0.113.7");
   });
 

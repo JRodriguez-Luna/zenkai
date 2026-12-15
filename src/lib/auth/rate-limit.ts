@@ -127,15 +127,17 @@ export const rateLimitKeys = {
 
 /**
  * Client IP for rate limiting. This assumes the app runs behind Vercel's
- * proxy, which sets `x-forwarded-for` with the real client as the first entry.
- * Locally there is no proxy, so every request shares the "local" bucket.
+ * proxy, which appends the real client address to `x-forwarded-for`, so the
+ * last entry is the one the platform wrote. Earlier entries come from the
+ * client and can be forged to dodge the per-IP limits. Locally there is no
+ * proxy, so every request shares the "local" bucket.
  */
 export function clientIpFrom(requestHeaders: {
   get(name: string): string | null;
 }): string {
   const forwarded = requestHeaders.get("x-forwarded-for");
-  const first = forwarded?.split(",")[0]?.trim();
-  return first ? first : "local";
+  const last = forwarded?.split(",").pop()?.trim();
+  return last ? last : "local";
 }
 
 // In-memory limits are per server instance and reset on a cold start, so this
