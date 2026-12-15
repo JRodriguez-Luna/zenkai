@@ -90,6 +90,8 @@ docs/               SPEC.md and the design doc
   agent that wrote it:
   - Claude: `Co-authored-by: Claude <noreply@anthropic.com>`
   - DeepSeek via OpenCode: `Co-authored-by: DeepSeek V4.1 Flash (via OpenCode) <noreply@deepseek.com>`
+  - Any other AI agent: add `Co-authored-by: <model name> (via <tool>) <noreply@...>`
+    using the agent's own model and tool name. Never guess a name you don't know.
   - Work the developer wrote himself gets no trailer.
 
 ## Project memory
