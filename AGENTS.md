@@ -86,6 +86,11 @@ docs/               SPEC.md and the design doc
 - One feature or issue per branch. Small, focused commits ([Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
 - Before calling work done, run `npm run lint`, `npm run typecheck` and `npm test`, and fix what fails. CI (`.github/workflows/ci.yml`) runs these plus `format:check` and `build` on every PR.
 - Ask before adding a dependency. No unrelated refactors.
+- Commit trailers name the agent that wrote the change. Add only the trailer for the
+  agent that wrote it:
+  - Claude: `Co-authored-by: Claude <noreply@anthropic.com>`
+  - DeepSeek via OpenCode: `Co-authored-by: DeepSeek V4.1 Flash (via OpenCode) <noreply@deepseek.com>`
+  - Work the developer wrote himself gets no trailer.
 
 ## Project memory
 
